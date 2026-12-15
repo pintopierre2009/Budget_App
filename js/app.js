@@ -349,12 +349,12 @@
     $('#tx-body').innerHTML = rows.join('') || '<tr><td colspan="6" class="muted">Aucune transaction.</td></tr>';
   }
 
-  function onCategoryChange(t, newCat) {
+  async function onCategoryChange(t, newCat) {
     t.category = newCat;
     t.manual = true;
     const key = merchantKey(t);
     const similar = state.transactions.filter(x => x !== t && !x.manual && x.category !== newCat && merchantKey(x) === key);
-    if (key && confirm(`Créer une règle : « ${key} » → ${newCat} ?\n\nElle s'appliquera aux futurs imports` + (similar.length ? ` et à ${similar.length} transaction(s) similaire(s) déjà importée(s).` : '.'))) {
+    if (key && await ask(`Créer une règle « ${key} » → ${newCat} ?`, `Elle s'appliquera aux futurs imports` + (similar.length ? ` et à ${similar.length} transaction(s) similaire(s) déjà importée(s).` : '.'), 'Créer la règle', 'Non, juste celle-ci')) {
       state.userRules.unshift({ pattern: key, category: newCat });
       compileRules();
       similar.forEach(x => { x.category = newCat; });
@@ -414,7 +414,33 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
   }
-  function download(name, content, type) {
+  /** Boîte de dialogue intégrée (les confirm() natifs sont bloqués dans certains cadres). */
+  function ask(title, text, okLabel, cancelLabel) {
+    return new Promise(resolve => {
+      const dlg = $('#dialog');
+      $('#dlg-title').textContent = title;
+      $('#dlg-text').textContent = text || '';
+      $('#dlg-ok').textContent = okLabel || 'OK';
+      $('#dlg-cancel').textContent = cancelLabel || 'Annuler';
+      const done = v => { dlg.classList.add('hidden'); $('#dlg-ok').onclick = $('#dlg-cancel').onclick = null; document.removeEventListener('keydown', onKey); resolve(v); };
+      const onKey = e => { if (e.key === 'Escape') done(false); };
+      $('#dlg-ok').onclick = () => done(true);
+      $('#dlg-cancel').onclick = () => done(false);
+      document.addEventListener('keydown', onKey);
+      dlg.classList.remove('hidden');
+      $('#dlg-ok').focus();
+    });
+  }
+  let dl = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    Promise.resolve(window.claude.use('downloads')).then(d => { dl = d; }).catch(() => {});
+  }
+  async function download(name, content, type) {
+    if (dl) {
+      try { await dl.save({ filename: name, data: content }); toast('Fichier enregistré'); }
+      catch (e) { if (e && e.code !== 'declined') toast('Téléchargement impossible ici.'); }
+      return;
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([content], { type }));
     a.download = name;
@@ -502,11 +528,11 @@
     save();
     renderRules();
   });
-  $('#cat-list').addEventListener('click', e => {
+  $('#cat-list').addEventListener('click', async e => {
     const i = e.target.dataset.delCat;
     if (i == null) return;
     const cat = state.categories[+i];
-    if (!confirm(`Supprimer la catégorie « ${cat.name} » ? Ses transactions passeront en « Non catégorisé ».`)) return;
+    if (!await ask(`Supprimer la catégorie « ${cat.name} » ?`, 'Ses transactions passeront en « Non catégorisé ».', 'Supprimer')) return;
     state.categories.splice(+i, 1);
     state.transactions.forEach(t => { if (t.category === cat.name) { t.category = 'Non catégorisé'; t.manual = false; } });
     state.userRules = state.userRules.filter(r => r.category !== cat.name);
@@ -544,7 +570,7 @@
     try {
       const s = JSON.parse(await f.text());
       if (!Array.isArray(s.transactions)) throw new Error();
-      if (!confirm('Remplacer les données actuelles par cette sauvegarde ?')) return;
+      if (!await ask('Restaurer cette sauvegarde ?', 'Les données actuelles seront remplacées.', 'Restaurer')) return;
       state = Object.assign(defaultState(), s);
       compileRules();
       save();
@@ -559,8 +585,8 @@
       t.duplicate ? 'doublon PayPal' : t.excluded ? 'exclu' : ''].join(';')));
     download('transactions.csv', '﻿' + lines.join('\r\n'), 'text/csv');
   });
-  $('#reset').addEventListener('click', () => {
-    if (!confirm('Effacer toutes les transactions, règles et budgets ? Cette action est irréversible.')) return;
+  $('#reset').addEventListener('click', async () => {
+    if (!await ask('Tout effacer ?', 'Transactions, règles et budgets seront supprimés. Cette action est irréversible.', 'Tout effacer')) return;
     state = defaultState();
     compileRules();
     save();

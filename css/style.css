@@ -16,7 +16,7 @@
   --hover: rgba(37, 125, 224, 0.08);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
     --page: #0b0b0b;
     --surface: #191919;
@@ -31,6 +31,21 @@
     --good: #53c556;
     --hover: rgba(51, 140, 237, 0.14);
   }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text: #efefef;
+    --text-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #338ced;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --good: #53c556;
+    --hover: rgba(51, 140, 237, 0.14);
 }
 
 * { box-sizing: border-box; }
@@ -145,7 +160,8 @@ tr.duplicate td, tr.excluded td { opacity: 0.5; }
 tr.duplicate td.label-cell .lbl { text-decoration: line-through; }
 .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-2); white-space: nowrap; }
 .badge.paypal { color: #1757ac; border-color: #9dc8f7; }
-@media (prefers-color-scheme: dark) { .badge.paypal { color: #84b9f3; border-color: #1757ac; } }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .badge.paypal { color: #84b9f3; border-color: #1757ac; } }
+:root[data-theme="dark"] .badge.paypal { color: #84b9f3; border-color: #1757ac; }
 .sub { display: block; color: var(--text-2); font-size: 12px; }
 .icon-btn { border: 0; background: none; cursor: pointer; color: var(--text-2); font-size: 15px; padding: 2px 6px; border-radius: 6px; }
 .icon-btn:hover { background: var(--hover); color: var(--text); }
@@ -184,3 +200,6 @@ tr.duplicate td.label-cell .lbl { text-decoration: line-through; }
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
   background: var(--text); color: var(--surface); padding: 10px 16px; border-radius: 8px; z-index: 60;
 }
+
+.dialog { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dialog-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; max-width: 440px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
