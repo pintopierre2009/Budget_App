@@ -1,0 +1,11 @@
+{
+  "name": "budget-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suivi budgétaire à partir de relevés de compte (CSV) et de l'historique PayPal",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "license": "MIT"
+}
