@@ -132,7 +132,8 @@ input[type="search"], #rule-pattern, #cat-name { min-width: 220px; flex: 1; }
 .hbar-pct { color: var(--text-2); font-size: 12px; }
 
 /* ---- Graphique mensuel (SVG) ---- */
-.vchart svg { width: 100%; height: 260px; display: block; overflow: visible; }
+.vchart { width: 100%; }
+.vchart svg { display: block; max-width: 100%; overflow: visible; }
 .vchart .gridline { stroke: var(--grid); stroke-width: 1; }
 .vchart .baseline { stroke: var(--axis); stroke-width: 1; }
 .vchart .tick { fill: var(--text-2); font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -203,3 +204,66 @@ tr.duplicate td.label-cell .lbl { text-decoration: line-through; }
 
 .dialog { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .dialog-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; max-width: 440px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  main { padding: 12px; }
+  .card { padding: 14px; }
+  input, select { font-size: 16px; } /* évite le zoom automatique sur iOS */
+
+  /* En-tête : marque + période sur une ligne, onglets défilants en dessous */
+  .topbar { position: static; padding: 10px 12px 0; gap: 8px; justify-content: space-between; }
+  .period label { display: none; }
+  .tabs {
+    order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto;
+    margin: 0 -12px; padding: 0 12px 8px; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; padding: 10px 12px; }
+
+  .kpis { gap: 10px; }
+  .kpi { padding: 12px; }
+  .kpi-value { font-size: 20px; }
+
+  /* Dépenses par catégorie : nom et montant sur une ligne, barre pleine largeur dessous */
+  .hbar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "track track"; row-gap: 4px; padding: 6px 4px; }
+  .hbar-label { grid-area: label; }
+  .hbar-value { grid-area: value; }
+  .hbar-track { grid-area: track; height: 10px; }
+
+  /* Filtres */
+  .filters > input, .filters > select { flex: 1 1 100%; }
+
+  /* Transactions en cartes */
+  .table-wrap { overflow: visible; }
+  table.tx thead { display: none; }
+  table.tx, table.tx tbody { display: block; }
+  table.tx tr {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "label label amount" "date source btn" "cat cat cat";
+    gap: 4px 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--grid);
+  }
+  table.tx td { border: 0; padding: 0; }
+  table.tx td:nth-child(1) { grid-area: date; color: var(--text-2); font-size: 12.5px; text-align: left; }
+  table.tx td:nth-child(2) { grid-area: label; overflow-wrap: anywhere; }
+  table.tx td:nth-child(3) { grid-area: source; }
+  table.tx td:nth-child(4) { grid-area: cat; }
+  table.tx td:nth-child(5) { grid-area: amount; font-weight: 600; align-self: start; }
+  table.tx td:nth-child(6) { grid-area: btn; }
+  table.tx td[colspan] { grid-column: 1 / -1; }
+  table.tx td select { max-width: none; width: 100%; }
+  .icon-btn { padding: 8px 10px; }
+
+  /* Budgets */
+  .budget { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name input" "bar bar" "status status"; gap: 6px 12px; padding: 12px 0; }
+  .budget > :nth-child(1) { grid-area: name; }
+  .budget > :nth-child(2) { grid-area: bar; }
+  .budget > :nth-child(3) { grid-area: status; }
+  .budget > :nth-child(4) { grid-area: input; text-align: right; }
+  .budget input { width: 90px; }
+
+  .card-head { flex-wrap: wrap; }
+  .row.small label { flex: 1 1 100%; }
+  .row.small label > * { flex: 1; }
+  .dropzone { padding: 20px 12px; }
+}

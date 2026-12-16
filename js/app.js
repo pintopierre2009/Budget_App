@@ -188,24 +188,31 @@
     return 10 * p;
   }
 
+  let lastMonthRange = null, lastChartWidth = 0;
+  const chartObserver = new ResizeObserver(entries => {
+    const w = Math.round(entries[0].contentRect.width);
+    if (lastMonthRange && w && Math.abs(w - lastChartWidth) > 4) { lastChartWidth = w; renderMonthChart(lastMonthRange); }
+  });
+  chartObserver.observe($('#chart-months'));
   function renderMonthChart(r) {
     let from = r.from, to = r.to;
     if (r.single) from = addMonths(to, -11);
     let months = monthsBetween(from, to);
     if (months.length > 24) months = months.slice(-24);
     const data = monthlyTotals(months);
-    const W = 600, H = 260, L = 52, B = 24, T = 8, Rp = 4;
+    lastMonthRange = r;
+    const W = Math.max(280, $('#chart-months').clientWidth || 600), H = 260, L = 46, B = 24, T = 8, Rp = 4;
     const max = niceMax(Math.max(...data.map(d => Math.max(d.inc, d.exp)), 1));
     const y = v => T + (H - T - B) * (1 - v / max);
     const step = (W - L - Rp) / data.length;
     const bw = Math.max(2, Math.min(18, (step - 8) / 2));
-    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Revenus et dépenses par mois">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Revenus et dépenses par mois">`;
     for (let i = 0; i <= 4; i++) {
       const v = max * i / 4, yy = y(v);
       svg += `<line class="${i ? 'gridline' : 'baseline'}" x1="${L}" x2="${W - Rp}" y1="${yy}" y2="${yy}"/>`;
       svg += `<text class="tick" x="${L - 6}" y="${yy + 4}" text-anchor="end">${fmt0(v).replace(/\s?€/, '')}</text>`;
     }
-    const every = Math.ceil(data.length / 12);
+    const every = Math.ceil(data.length / Math.max(1, Math.floor((W - L) / 48)));
     data.forEach((d, i) => {
       const cx = L + step * i + step / 2;
       const bar = (v, x, cls) => {
