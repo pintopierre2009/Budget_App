@@ -9,6 +9,12 @@ Les données restent dans le navigateur (`localStorage`) : rien n'est envoyé su
 
 ## Démarrer
 
+**En ligne (GitHub Pages)** : https://pintopierre2009.github.io/Budget_App/
+
+Pour activer la publication : sur GitHub, *Settings → Pages → Build and deployment → Source : Deploy from a branch*, choisir la branche par défaut et le dossier `/ (root)`, puis *Save*. Le site est mis à jour à chaque push.
+
+**En local** :
+
 Ouvrez simplement `index.html` dans un navigateur, ou lancez un petit serveur :
 
 ```bash
