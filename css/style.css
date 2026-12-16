@@ -188,6 +188,7 @@ tr.duplicate td.label-cell .lbl { text-decoration: line-through; }
 .log { font-size: 13px; }
 .log div { padding: 6px 10px; border-radius: 8px; margin: 4px 0; background: var(--hover); }
 .log .err { background: rgba(220, 60, 61, 0.12); }
+.log .warn { background: rgba(251, 179, 21, 0.16); }
 
 .tooltip {
   position: fixed; pointer-events: none; z-index: 50;

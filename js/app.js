@@ -69,24 +69,81 @@
     return { added, skipped: list.length - added, matched };
   }
 
+  // ---------------- PDF ----------------
+  let pdfjsPromise = null;
+  function loadPdfjs() {
+    if (!pdfjsPromise) {
+      const base = new URL('vendor/pdfjs/', document.baseURI).href;
+      pdfjsPromise = import(base + 'pdf.min.mjs').then(lib => {
+        lib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+        return lib;
+      }).catch(err => {
+        pdfjsPromise = null;
+        throw new Error(location.protocol === 'file:'
+          ? "La lecture des PDF ne fonctionne pas en ouvrant index.html directement : utilisez le site en ligne ou lancez « npm start »."
+          : 'Impossible de charger le lecteur PDF (' + err.message + ').');
+      });
+    }
+    return pdfjsPromise;
+  }
+  function isPdf(file) { return /\.pdf$/i.test(file.name) || file.type === 'application/pdf'; }
+
+  async function readPdfPages(file) {
+    const lib = await loadPdfjs();
+    const buf = await file.arrayBuffer();
+    let password;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        return await window.BudgetPdfStatement.extractPages(lib, new Uint8Array(buf.slice(0)), password);
+      } catch (e) {
+        if (e && e.name === 'PasswordException') {
+          password = await askPassword(file.name, e.code === 2);
+          if (password == null) throw new Error('PDF protégé par mot de passe : import annulé.');
+          continue;
+        }
+        if (e && e.name === 'InvalidPDFException') throw new Error('Fichier PDF invalide ou endommagé.');
+        throw e;
+      }
+    }
+    throw new Error('Mot de passe incorrect.');
+  }
+
   async function importFiles(files) {
     const log = $('#import-log');
     for (const file of files) {
+      const progress = document.createElement('div');
+      progress.textContent = `⏳ Lecture de ${file.name}…`;
+      log.prepend(progress);
       try {
-        const text = await readFileText(file, $('#imp-encoding').value);
         const account = $('#imp-account').value.trim() || file.name.replace(/\.[^.]+$/, '');
-        const { kind, transactions } = P.parseFile(text, { kind: $('#imp-kind').value, account });
+        let kind, transactions, check = null, warnings = [];
+        if (isPdf(file)) {
+          if ($('#imp-kind').value === 'paypal') throw new Error("Les relevés PayPal en PDF ne sont pas pris en charge : téléchargez l'historique d'activité PayPal au format CSV.");
+          const pages = await readPdfPages(file);
+          ({ transactions, check, warnings } = window.BudgetPdfStatement.parsePdfStatement(pages, { account }));
+          kind = 'pdf';
+        } else {
+          const text = await readFileText(file, $('#imp-encoding').value);
+          ({ kind, transactions } = P.parseFile(text, { kind: $('#imp-kind').value, account }));
+        }
         if (!transactions.length) throw new Error('Aucune transaction reconnue.');
         const r = addTransactions(transactions);
         const dates = transactions.map(t => t.date).sort();
         const foreign = transactions.filter(t => t.foreignUnconverted).length;
-        log.insertAdjacentHTML('afterbegin', `<div>✅ <b>${esc(file.name)}</b> (${kind === 'paypal' ? 'PayPal' : 'relevé bancaire'}) : ${r.added} transaction(s) ajoutée(s)` +
+        const kindLabel = kind === 'paypal' ? 'PayPal' : kind === 'pdf' ? 'relevé bancaire PDF' : 'relevé bancaire';
+        let html = `✅ <b>${esc(file.name)}</b> (${kindLabel}) : ${r.added} transaction(s) ajoutée(s)` +
           (r.skipped ? `, ${r.skipped} déjà présente(s)` : '') +
           ` — du ${fmtDate(dates[0])} au ${fmtDate(dates[dates.length - 1])}` +
           (r.matched ? `. ${r.matched} paiement(s) PayPal rapproché(s) avec le relevé bancaire (doublons masqués).` : '.') +
-          (foreign ? ` ⚠️ ${foreign} paiement(s) en devise étrangère sans conversion trouvée : montant conservé dans la devise d'origine.` : '') + '</div>');
+          (foreign ? ` ⚠️ ${foreign} paiement(s) en devise étrangère sans conversion trouvée : montant conservé dans la devise d'origine.` : '');
+        if (check && check.ok) html += ` Soldes vérifiés : ${esc(fmt(check.oldBalance))} → ${esc(fmt(check.newBalance))} ✓`;
+        else if (kind === 'pdf' && !check) html += ' (Soldes de début et de fin introuvables : vérifiez quelques montants dans l\'onglet Transactions.)';
+        warnings.forEach(w => { html += ` ⚠️ ${esc(w)}`; });
+        progress.className = warnings.length ? 'warn' : '';
+        progress.innerHTML = html;
       } catch (e) {
-        log.insertAdjacentHTML('afterbegin', `<div class="err">❌ <b>${esc(file.name)}</b> : ${esc(e.message)}</div>`);
+        progress.className = 'err';
+        progress.innerHTML = `❌ <b>${esc(file.name)}</b> : ${esc(e.message)}`;
       }
     }
     refresh();
@@ -422,21 +479,28 @@
     toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
   }
   /** Boîte de dialogue intégrée (les confirm() natifs sont bloqués dans certains cadres). */
-  function ask(title, text, okLabel, cancelLabel) {
+  function ask(title, text, okLabel, cancelLabel, withInput) {
     return new Promise(resolve => {
       const dlg = $('#dialog');
+      const input = $('#dlg-input');
+      input.value = '';
+      input.classList.toggle('hidden', !withInput);
       $('#dlg-title').textContent = title;
       $('#dlg-text').textContent = text || '';
       $('#dlg-ok').textContent = okLabel || 'OK';
       $('#dlg-cancel').textContent = cancelLabel || 'Annuler';
       const done = v => { dlg.classList.add('hidden'); $('#dlg-ok').onclick = $('#dlg-cancel').onclick = null; document.removeEventListener('keydown', onKey); resolve(v); };
-      const onKey = e => { if (e.key === 'Escape') done(false); };
-      $('#dlg-ok').onclick = () => done(true);
-      $('#dlg-cancel').onclick = () => done(false);
+      const onKey = e => { if (e.key === 'Escape') done(withInput ? null : false); };
+      $('#dlg-ok').onclick = () => done(withInput ? input.value : true);
+      input.onkeydown = e => { if (e.key === 'Enter') done(input.value); };
+      $('#dlg-cancel').onclick = () => done(withInput ? null : false);
       document.addEventListener('keydown', onKey);
       dlg.classList.remove('hidden');
-      $('#dlg-ok').focus();
+      (withInput ? input : $('#dlg-ok')).focus();
     });
+  }
+  function askPassword(name, retry) {
+    return ask(retry ? 'Mot de passe incorrect' : 'PDF protégé', `Saisissez le mot de passe de « ${name} ». Il sert uniquement à ouvrir le fichier et n'est pas enregistré.`, 'Ouvrir', 'Annuler', true);
   }
   let dl = null;
   if (window.claude && typeof window.claude.use === 'function') {

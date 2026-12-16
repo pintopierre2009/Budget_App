@@ -1,0 +1,101 @@
+{
+ "oldBalance": 842.17,
+ "newBalance": 720.45,
+ "transactions": [
+  [
+   "2026-11-01",
+   "VIR SEPA RECU /DE ACME SOLUTIONS SAS MOTIF SALAIRE",
+   2480.0
+  ],
+  [
+   "2026-11-02",
+   "CB PHARMACIE DE LA GARE",
+   -25.43
+  ],
+  [
+   "2026-11-04",
+   "CB PHARMACIE DE LA GARE",
+   -18.44
+  ],
+  [
+   "2026-11-05",
+   "PRLV SEPA FONCIA LOYER",
+   -890.0
+  ],
+  [
+   "2026-11-05",
+   "CB TOTALENERGIES STATION 1234 PARIS",
+   -66.68
+  ],
+  [
+   "2026-11-05",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -24.09
+  ],
+  [
+   "2026-11-08",
+   "CB BOULANGERIE DU MARCHE",
+   -6.07
+  ],
+  [
+   "2026-11-09",
+   "CB SNCF CONNECT",
+   -40.55
+  ],
+  [
+   "2026-11-09",
+   "CB BOULANGERIE DU MARCHE",
+   -9.46
+  ],
+  [
+   "2026-11-10",
+   "VIR SEPA RECU /DE CPAM PARIS REMBOURSEMENT SOINS",
+   23.5
+  ],
+  [
+   "2026-11-13",
+   "CB DARTY 1 299,00",
+   -1299.0
+  ],
+  [
+   "2026-11-13",
+   "CB SNCF CONNECT",
+   -62.14
+  ],
+  [
+   "2026-11-14",
+   "CB BOULANGERIE DU MARCHE",
+   -7.19
+  ],
+  [
+   "2026-11-15",
+   "CB CARREFOUR MARKET",
+   -20.34
+  ],
+  [
+   "2026-11-15",
+   "CB TOTALENERGIES STATION 1234 PARIS",
+   -63.51
+  ],
+  [
+   "2026-11-16",
+   "CB CARREFOUR MARKET",
+   -26.02
+  ],
+  [
+   "2026-11-20",
+   "CB SNCF CONNECT",
+   -44.15
+  ],
+  [
+   "2026-11-22",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -14.02
+  ],
+  [
+   "2026-11-27",
+   "CB BOULANGERIE DU MARCHE",
+   -8.13
+  ]
+ ]
+}

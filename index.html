@@ -142,15 +142,16 @@
     <!-- ===== Import ===== -->
     <section id="view-import" class="view">
       <div class="card">
-        <h3>Importer des fichiers CSV</h3>
+        <h3>Importer des relevés (CSV ou PDF)</h3>
         <p class="muted">Formats pris en charge :</p>
         <ul class="muted small">
           <li><b>Relevés bancaires</b> exportés en CSV (Crédit Agricole, BNP, Société Générale, LCL, Caisse d'Épargne, Banque Populaire, CIC, Crédit Mutuel, La Banque Postale, Boursorama, Fortuneo, Revolut, N26…). Colonnes détectées automatiquement : date, libellé, montant ou débit/crédit.</li>
+          <li><b>Relevés bancaires PDF</b> (relevés mensuels téléchargés depuis votre espace client). Les opérations sont lues dans le texte du PDF et contrôlées avec l'ancien et le nouveau solde. Les PDF scannés (images) ne sont pas lisibles. En cas de doute, préférez l'export CSV, plus fiable.</li>
           <li><b>Historique PayPal</b> : PayPal → Activité → Relevés → « Télécharger l'historique des activités » au format CSV.</li>
         </ul>
         <div id="dropzone" class="dropzone">
           <p>Glissez-déposez vos fichiers ici<br><span class="muted">ou</span></p>
-          <label class="btn primary">Choisir des fichiers<input type="file" id="file-input" accept=".csv,.txt,text/csv" multiple hidden></label>
+          <label class="btn primary">Choisir des fichiers<input type="file" id="file-input" accept=".csv,.txt,.pdf,text/csv,application/pdf" multiple hidden></label>
         </div>
         <div class="row small">
           <label>Type : <select id="imp-kind"><option value="auto">Détection automatique</option><option value="bank">Relevé bancaire</option><option value="paypal">PayPal</option></select></label>
@@ -178,6 +179,7 @@
     <div class="dialog-box">
       <h3 id="dlg-title"></h3>
       <p id="dlg-text" class="muted"></p>
+      <input id="dlg-input" type="password" class="hidden" autocomplete="off" aria-label="Mot de passe" style="width:100%">
       <div class="row" style="justify-content:flex-end">
         <button class="btn" id="dlg-cancel">Annuler</button>
         <button class="btn primary" id="dlg-ok">OK</button>
@@ -186,6 +188,7 @@
   </div>
 
   <script src="js/parser.js"></script>
+  <script src="js/pdfstatement.js"></script>
   <script src="js/categorize.js"></script>
   <script src="js/demo.js"></script>
   <script src="js/app.js"></script>
