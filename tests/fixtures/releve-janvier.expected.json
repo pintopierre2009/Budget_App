@@ -1,0 +1,76 @@
+{
+ "oldBalance": -120.0,
+ "newBalance": -178.27,
+ "transactions": [
+  [
+   "2026-12-15",
+   "VIR SEPA RECU /DE ACME SOLUTIONS SAS MOTIF SALAIRE",
+   2480.0
+  ],
+  [
+   "2026-12-15",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -11.09
+  ],
+  [
+   "2026-12-16",
+   "CB LIDL",
+   -28.82
+  ],
+  [
+   "2026-12-16",
+   "RETRAIT DAB PARIS 15",
+   -51.27
+  ],
+  [
+   "2026-12-17",
+   "RETRAIT DAB PARIS 15",
+   -53.35
+  ],
+  [
+   "2026-12-19",
+   "PRLV SEPA FONCIA LOYER",
+   -890.0
+  ],
+  [
+   "2026-12-19",
+   "PRLV SEPA EDF CLIENTS PARTICULIERS REF 123456789 ECH 05",
+   -65.47
+  ],
+  [
+   "2026-12-20",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -28.23
+  ],
+  [
+   "2026-12-24",
+   "VIR SEPA RECU /DE CPAM PARIS REMBOURSEMENT SOINS",
+   23.5
+  ],
+  [
+   "2026-12-24",
+   "RETRAIT DAB PARIS 15",
+   -31.33
+  ],
+  [
+   "2026-12-27",
+   "CB DARTY 1 299,00",
+   -1299.0
+  ],
+  [
+   "2026-12-27",
+   "CB PHARMACIE DE LA GARE",
+   -8.0
+  ],
+  [
+   "2027-01-01",
+   "CB PHARMACIE DE LA GARE",
+   -23.33
+  ],
+  [
+   "2027-01-04",
+   "PRLV SEPA EDF CLIENTS PARTICULIERS REF 123456789 ECH 05",
+   -71.88
+  ]
+ ]
+}

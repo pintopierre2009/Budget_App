@@ -1,0 +1,176 @@
+{
+ "oldBalance": 1250.4,
+ "newBalance": 192.27,
+ "transactions": [
+  [
+   "2026-10-01",
+   "VIR SEPA RECU /DE ACME SOLUTIONS SAS MOTIF SALAIRE",
+   2480.0
+  ],
+  [
+   "2026-10-03",
+   "CB CARREFOUR MARKET",
+   -26.83
+  ],
+  [
+   "2026-10-04",
+   "CB SNCF CONNECT",
+   -50.04
+  ],
+  [
+   "2026-10-04",
+   "CB LIDL",
+   -44.16
+  ],
+  [
+   "2026-10-05",
+   "PRLV SEPA FONCIA LOYER",
+   -890.0
+  ],
+  [
+   "2026-10-07",
+   "CB SNCF CONNECT",
+   -87.38
+  ],
+  [
+   "2026-10-08",
+   "CB CARREFOUR MARKET",
+   -91.13
+  ],
+  [
+   "2026-10-10",
+   "VIR SEPA RECU /DE CPAM PARIS REMBOURSEMENT SOINS",
+   23.5
+  ],
+  [
+   "2026-10-10",
+   "CB BOULANGERIE DU MARCHE",
+   -8.23
+  ],
+  [
+   "2026-10-10",
+   "RETRAIT DAB PARIS 15",
+   -35.64
+  ],
+  [
+   "2026-10-11",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -23.84
+  ],
+  [
+   "2026-10-12",
+   "CB LIDL",
+   -39.2
+  ],
+  [
+   "2026-10-12",
+   "CB TOTALENERGIES STATION 1234 PARIS",
+   -66.1
+  ],
+  [
+   "2026-10-12",
+   "RETRAIT DAB PARIS 15",
+   -48.01
+  ],
+  [
+   "2026-10-13",
+   "CB DARTY 1 299,00",
+   -1299.0
+  ],
+  [
+   "2026-10-14",
+   "CB PHARMACIE DE LA GARE",
+   -28.32
+  ],
+  [
+   "2026-10-14",
+   "RETRAIT DAB PARIS 15",
+   -58.43
+  ],
+  [
+   "2026-10-16",
+   "CB TOTALENERGIES STATION 1234 PARIS",
+   -42.78
+  ],
+  [
+   "2026-10-16",
+   "PRLV SEPA EDF CLIENTS PARTICULIERS REF 123456789 ECH 05",
+   -67.12
+  ],
+  [
+   "2026-10-18",
+   "CB LIDL",
+   -50.28
+  ],
+  [
+   "2026-10-19",
+   "CB CARREFOUR MARKET",
+   -46.4
+  ],
+  [
+   "2026-10-19",
+   "CB LIDL",
+   -40.02
+  ],
+  [
+   "2026-10-19",
+   "CB LIDL",
+   -75.83
+  ],
+  [
+   "2026-10-19",
+   "CB LIDL",
+   -58.98
+  ],
+  [
+   "2026-10-19",
+   "RETRAIT DAB PARIS 15",
+   -28.12
+  ],
+  [
+   "2026-10-23",
+   "CB BOULANGERIE DU MARCHE",
+   -4.98
+  ],
+  [
+   "2026-10-25",
+   "CB PHARMACIE DE LA GARE",
+   -22.46
+  ],
+  [
+   "2026-10-25",
+   "CB BOULANGERIE DU MARCHE",
+   -8.92
+  ],
+  [
+   "2026-10-25",
+   "CB LIDL",
+   -40.93
+  ],
+  [
+   "2026-10-27",
+   "CB SNCF CONNECT",
+   -42.26
+  ],
+  [
+   "2026-10-27",
+   "CB LIDL",
+   -73.45
+  ],
+  [
+   "2026-10-29",
+   "RETRAIT DAB PARIS 15",
+   -46.26
+  ],
+  [
+   "2026-10-31",
+   "PRLV SEPA PAYPAL EUROPE S.A.R.L. 1043227788/PAYPAL",
+   -52.16
+  ],
+  [
+   "2026-10-31",
+   "CB LIDL",
+   -64.37
+  ]
+ ]
+}
